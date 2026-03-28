@@ -71,58 +71,210 @@ const ALL_TRENDS = [
   { name: '2026', sodangbo: 5000000, hoccungai: 15000000, app: 2000000 },
 ];
 
-const TOP_SCHOOLS = [
-  { name: 'THPT Lê Hồng Phong', logins: 45000 },
-  { name: 'THPT Trần Đại Nghĩa', logins: 42000 },
-  { name: 'THPT Nguyễn Thượng Hiền', logins: 38000 },
-  { name: 'THPT Gia Định', logins: 35000 },
-  { name: 'THPT Nguyễn T. Minh Khai', logins: 32000 },
-];
+const TOP_SCHOOLS_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'THPT Lê Hồng Phong', logins: 4500 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 4200 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 3800 },
+    { name: 'THPT Gia Định', logins: 3500 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 3200 },
+  ],
+  week: [
+    { name: 'THPT Lê Hồng Phong', logins: 45000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 42000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 38000 },
+    { name: 'THPT Gia Định', logins: 35000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 32000 },
+  ],
+  month: [
+    { name: 'THPT Lê Hồng Phong', logins: 185000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 172000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 168000 },
+    { name: 'THPT Gia Định', logins: 155000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 142000 },
+  ],
+  all: [
+    { name: 'THPT Lê Hồng Phong', logins: 2450000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 2320000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 2180000 },
+    { name: 'THPT Gia Định', logins: 2050000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 1920000 },
+  ],
+};
 
-const TOP_SCHOOLS_SODANGBO = [
-  { name: 'THPT Lê Hồng Phong', logins: 15000 },
-  { name: 'THPT Trần Đại Nghĩa', logins: 14000 },
-  { name: 'THPT Gia Định', logins: 12000 },
-  { name: 'THPT Nguyễn Thượng Hiền', logins: 11000 },
-  { name: 'THPT Nguyễn T. Minh Khai', logins: 10000 },
-];
+const TOP_SCHOOLS_SODANGBO_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'THPT Lê Hồng Phong', logins: 1500 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 1400 },
+    { name: 'THPT Gia Định', logins: 1200 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 1100 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 1000 },
+  ],
+  week: [
+    { name: 'THPT Lê Hồng Phong', logins: 15000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 14000 },
+    { name: 'THPT Gia Định', logins: 12000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 11000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 10000 },
+  ],
+  month: [
+    { name: 'THPT Lê Hồng Phong', logins: 65000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 62000 },
+    { name: 'THPT Gia Định', logins: 58000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 55000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 52000 },
+  ],
+  all: [
+    { name: 'THPT Lê Hồng Phong', logins: 850000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 820000 },
+    { name: 'THPT Gia Định', logins: 780000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 750000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 720000 },
+  ],
+};
 
-const TOP_SCHOOLS_HOCCUNGAI = [
-  { name: 'THPT Lê Hồng Phong', logins: 25000 },
-  { name: 'THPT Trần Đại Nghĩa', logins: 23000 },
-  { name: 'THPT Nguyễn Thượng Hiền', logins: 21000 },
-  { name: 'THPT Gia Định', logins: 19000 },
-  { name: 'THPT Nguyễn T. Minh Khai', logins: 18000 },
-];
+const TOP_SCHOOLS_HOCCUNGAI_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'THPT Lê Hồng Phong', logins: 2500 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 2300 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 2100 },
+    { name: 'THPT Gia Định', logins: 1900 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 1800 },
+  ],
+  week: [
+    { name: 'THPT Lê Hồng Phong', logins: 25000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 23000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 21000 },
+    { name: 'THPT Gia Định', logins: 19000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 18000 },
+  ],
+  month: [
+    { name: 'THPT Lê Hồng Phong', logins: 115000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 108000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 102000 },
+    { name: 'THPT Gia Định', logins: 95000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 88000 },
+  ],
+  all: [
+    { name: 'THPT Lê Hồng Phong', logins: 1550000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 1480000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 1420000 },
+    { name: 'THPT Gia Định', logins: 1350000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 1280000 },
+  ],
+};
 
-const TOP_SCHOOLS_APP = [
-  { name: 'THPT Lê Hồng Phong', logins: 5000 },
-  { name: 'THPT Trần Đại Nghĩa', logins: 4500 },
-  { name: 'THPT Nguyễn Thượng Hiền', logins: 4000 },
-  { name: 'THPT Gia Định', logins: 3500 },
-  { name: 'THPT Nguyễn T. Minh Khai', logins: 3000 },
-];
+const TOP_SCHOOLS_APP_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'THPT Lê Hồng Phong', logins: 500 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 450 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 400 },
+    { name: 'THPT Gia Định', logins: 350 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 300 },
+  ],
+  week: [
+    { name: 'THPT Lê Hồng Phong', logins: 5000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 4500 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 4000 },
+    { name: 'THPT Gia Định', logins: 3500 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 3000 },
+  ],
+  month: [
+    { name: 'THPT Lê Hồng Phong', logins: 22000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 20000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 18000 },
+    { name: 'THPT Gia Định', logins: 16000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 14000 },
+  ],
+  all: [
+    { name: 'THPT Lê Hồng Phong', logins: 320000 },
+    { name: 'THPT Trần Đại Nghĩa', logins: 300000 },
+    { name: 'THPT Nguyễn Thượng Hiền', logins: 280000 },
+    { name: 'THPT Gia Định', logins: 260000 },
+    { name: 'THPT Nguyễn T. Minh Khai', logins: 240000 },
+  ],
+};
 
-const MODULE_STATS_SODANGBO = [
-  { name: 'Liên kết dữ liệu', value: 450000 },
-  { name: 'Phân quyền', value: 120000 },
-  { name: 'Sổ đăng bộ học sinh', value: 350000 },
-  { name: 'Sổ đăng bộ giáo viên', value: 280000 },
-];
+const MODULE_STATS_SODANGBO_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'Liên kết dữ liệu', value: 45000 },
+    { name: 'Phân quyền', value: 12000 },
+    { name: 'Sổ đăng bộ học sinh', value: 35000 },
+    { name: 'Sổ đăng bộ giáo viên', value: 28000 },
+  ],
+  week: [
+    { name: 'Liên kết dữ liệu', value: 450000 },
+    { name: 'Phân quyền', value: 120000 },
+    { name: 'Sổ đăng bộ học sinh', value: 350000 },
+    { name: 'Sổ đăng bộ giáo viên', value: 280000 },
+  ],
+  month: [
+    { name: 'Liên kết dữ liệu', value: 1850000 },
+    { name: 'Phân quyền', value: 520000 },
+    { name: 'Sổ đăng bộ học sinh', value: 1450000 },
+    { name: 'Sổ đăng bộ giáo viên', value: 1180000 },
+  ],
+  all: [
+    { name: 'Liên kết dữ liệu', value: 24500000 },
+    { name: 'Phân quyền', value: 6200000 },
+    { name: 'Sổ đăng bộ học sinh', value: 18500000 },
+    { name: 'Sổ đăng bộ giáo viên', value: 15800000 },
+  ],
+};
 
-const MODULE_STATS_HOCCUNGAI = [
-  { name: 'Bài giảng E-learning', value: 1200000 },
-  { name: 'Ngân hàng câu hỏi', value: 850000 },
-  { name: 'Thi trực tuyến', value: 650000 },
-  { name: 'Thư viện số', value: 450000 },
-  { name: 'Sổ liên lạc điện tử', value: 300000 },
-];
+const MODULE_STATS_HOCCUNGAI_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'Quản lý khóa học', value: 120000 },
+    { name: 'Kho học liệu', value: 85000 },
+    { name: 'Thời khóa biểu', value: 65000 },
+    { name: 'Kết quả xếp lớp', value: 45000 },
+    { name: 'Hồ sơ điện tử', value: 30000 },
+  ],
+  week: [
+    { name: 'Quản lý khóa học', value: 1200000 },
+    { name: 'Kho học liệu', value: 850000 },
+    { name: 'Thời khóa biểu', value: 650000 },
+    { name: 'Kết quả xếp lớp', value: 450000 },
+    { name: 'Hồ sơ điện tử', value: 300000 },
+  ],
+  month: [
+    { name: 'Quản lý khóa học', value: 5200000 },
+    { name: 'Kho học liệu', value: 3850000 },
+    { name: 'Thời khóa biểu', value: 2650000 },
+    { name: 'Kết quả xếp lớp', value: 1850000 },
+    { name: 'Hồ sơ điện tử', value: 1300000 },
+  ],
+  all: [
+    { name: 'Quản lý khóa học', value: 65000000 },
+    { name: 'Kho học liệu', value: 48500000 },
+    { name: 'Thời khóa biểu', value: 36500000 },
+    { name: 'Kết quả xếp lớp', value: 24500000 },
+    { name: 'Hồ sơ điện tử', value: 18200000 },
+  ],
+};
 
-const USER_TYPE_STATS_APP = [
-  { name: 'Học sinh', value: 55, count: 42350 },
-  { name: 'Phụ huynh', value: 30, count: 23100 },
-  { name: 'Giáo viên', value: 15, count: 11550 },
-];
+const USER_TYPE_STATS_APP_BY_TIME: Record<string, any> = {
+  day: [
+    { name: 'Học sinh', value: 55, count: 4235 },
+    { name: 'Phụ huynh', value: 30, count: 2310 },
+    { name: 'Giáo viên', value: 15, count: 1155 },
+  ],
+  week: [
+    { name: 'Học sinh', value: 55, count: 42350 },
+    { name: 'Phụ huynh', value: 30, count: 23100 },
+    { name: 'Giáo viên', value: 15, count: 11550 },
+  ],
+  month: [
+    { name: 'Học sinh', value: 58, count: 185000 },
+    { name: 'Phụ huynh', value: 28, count: 89000 },
+    { name: 'Giáo viên', value: 14, count: 45000 },
+  ],
+  all: [
+    { name: 'Học sinh', value: 60, count: 2450000 },
+    { name: 'Phụ huynh', value: 25, count: 1020000 },
+    { name: 'Giáo viên', value: 15, count: 615000 },
+  ],
+};
 
 // Generate pseudo-random data based on school code for demo purposes
 const getSchoolData = (code: string) => {
@@ -150,11 +302,12 @@ const getSchoolData = (code: string) => {
       classes: 30,
     },
     modules: [
-      { name: 'Quản lý điểm', value: 400 * baseMulti },
-      { name: 'Điểm danh', value: 300 * baseMulti },
-      { name: 'Giao bài tập', value: 250 * baseMulti },
-      { name: 'Sổ liên lạc', value: 200 * baseMulti },
-      { name: 'Thư viện số', value: 100 * baseMulti },
+      { name: 'Sổ ghi điểm', value: 450 * baseMulti },
+      { name: 'Sổ chủ nhiệm', value: 380 * baseMulti },
+      { name: 'Sổ đăng bộ', value: 320 * baseMulti },
+      { name: 'Thời khóa biểu', value: 250 * baseMulti },
+      { name: 'Quản lý khóa học', value: 180 * baseMulti },
+      { name: 'Hồ sơ điện tử', value: 120 * baseMulti },
     ]
   };
 };
@@ -254,13 +407,37 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
   }, [selectedPlatform]);
 
   const getChartData = () => {
+    let baseData;
     switch (timeRange) {
-      case 'day': return DAILY_TRENDS;
-      case 'month': return MONTHLY_TRENDS;
-      case 'all': return ALL_TRENDS;
+      case 'day': baseData = DAILY_TRENDS; break;
+      case 'month': baseData = MONTHLY_TRENDS; break;
+      case 'all': baseData = ALL_TRENDS; break;
       case 'week':
-      default: return WEEKLY_TRENDS;
+      default: baseData = WEEKLY_TRENDS; break;
     }
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return baseData.map((item: any) => ({ 
+      ...item, 
+      sodangbo: Math.round(item.sodangbo * multiplier),
+      hoccungai: Math.round(item.hoccungai * multiplier),
+      app: Math.round(item.app * multiplier)
+    }));
+  };
+
+  const getGlobalStat = (platform: 'sodangbo' | 'hoccungai' | 'app') => {
+    const baseValue = GLOBAL_STATS_BY_TIME[timeRange][platform];
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return Math.round(baseValue * multiplier);
+  };
+
+  const getGlobalTrend = (platform: 'sodangbo' | 'hoccungai' | 'app') => {
+    const baseTrend = GLOBAL_TRENDS_BY_TIME[timeRange][platform];
+    if (!baseTrend) return undefined;
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return {
+      ...baseTrend,
+      value: Math.round(baseTrend.value * multiplier)
+    };
   };
 
   const getTimeText = () => {
@@ -299,42 +476,57 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
   };
 
   const getChartTitle = () => {
-    let title = `Xu hướng đăng nhập`;
     const platform = getPlatformText();
     const edu = getEduLevelText();
-    
-    if (platform || edu) {
-      title += ' (';
-      if (edu) title += edu;
-      if (platform && edu) title += ' - ';
-      if (platform) title += platform;
-      title += ')';
-    }
-    return title;
+    const time = getTimeText();
+    let title = `Xu hướng đăng nhập`;
+    if (platform) title += ` (${platform})`;
+    return `${title}${edu || time ? ' - ' : ''}${edu}${edu && time ? ' ' : ''}${time}`;
   };
 
   const getTopSchoolsTitle = () => {
-    let title = `Top trường truy cập nhiều nhất`;
     const platform = getPlatformText();
     const edu = getEduLevelText();
-    
-    if (platform || edu) {
-      title += ' (';
-      if (edu) title += edu;
-      if (platform && edu) title += ' - ';
-      if (platform) title += platform;
-      title += ')';
-    }
-    return title;
+    const time = getTimeText();
+    let title = `Top trường truy cập nhiều nhất`;
+    if (platform) title += ` (${platform})`;
+    return `${title}${edu || time ? ' - ' : ''}${edu}${edu && time ? ' ' : ''}${time}`;
   };
 
   const getTopSchoolsData = () => {
+    let baseData;
     switch (selectedPlatform) {
-      case 'sodangbo': return TOP_SCHOOLS_SODANGBO;
-      case 'hoccungai': return TOP_SCHOOLS_HOCCUNGAI;
-      case 'app': return TOP_SCHOOLS_APP;
-      default: return TOP_SCHOOLS;
+      case 'sodangbo': baseData = TOP_SCHOOLS_SODANGBO_BY_TIME[timeRange]; break;
+      case 'hoccungai': baseData = TOP_SCHOOLS_HOCCUNGAI_BY_TIME[timeRange]; break;
+      case 'app': baseData = TOP_SCHOOLS_APP_BY_TIME[timeRange]; break;
+      default: baseData = TOP_SCHOOLS_BY_TIME[timeRange]; break;
     }
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return baseData.map((item: any) => ({ ...item, logins: Math.round(item.logins * multiplier) }));
+  };
+
+  const getModuleStatsSoDangBo = () => {
+    const baseData = MODULE_STATS_SODANGBO_BY_TIME[timeRange];
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return baseData.map((item: any) => ({ ...item, value: Math.round(item.value * multiplier) }));
+  };
+
+  const getModuleStatsHocCungAi = () => {
+    const baseData = MODULE_STATS_HOCCUNGAI_BY_TIME[timeRange];
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return baseData.map((item: any) => ({ ...item, value: Math.round(item.value * multiplier) }));
+  };
+
+  const getUserTypeStatsApp = () => {
+    const baseData = USER_TYPE_STATS_APP_BY_TIME[timeRange];
+    const multiplier = educationLevel === 'all' ? 1 : (educationLevel === 'thpt' ? 0.4 : (educationLevel === 'thcs' ? 0.3 : 0.15));
+    return baseData.map((item: any) => ({ ...item, count: Math.round(item.count * multiplier) }));
+  };
+
+  const getSpecificChartTitle = (baseTitle: string) => {
+    const edu = getEduLevelText();
+    const time = getTimeText();
+    return `${baseTitle}${edu || time ? ' - ' : ''}${edu}${edu && time ? ' ' : ''}${time}`;
   };
 
   const handlePlatformClick = (platform: 'sodangbo' | 'hoccungai' | 'app') => {
@@ -451,8 +643,8 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <MetricCard 
             title="Sổ đăng bộ (sodangbo.hcm.edu.vn)" 
-            value={GLOBAL_STATS_BY_TIME[timeRange].sodangbo} 
-            trend={GLOBAL_TRENDS_BY_TIME[timeRange].sodangbo}
+            value={getGlobalStat('sodangbo')} 
+            trend={getGlobalTrend('sodangbo')}
             icon={<BookOpen className="w-8 h-8 text-blue-600" />} 
             colorClass="bg-blue-50"
             isSelected={selectedPlatform === 'sodangbo'}
@@ -460,8 +652,8 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
           />
           <MetricCard 
             title="Hệ thống Web (hoccungai.vn)" 
-            value={GLOBAL_STATS_BY_TIME[timeRange].hoccungai} 
-            trend={GLOBAL_TRENDS_BY_TIME[timeRange].hoccungai}
+            value={getGlobalStat('hoccungai')} 
+            trend={getGlobalTrend('hoccungai')}
             icon={<Globe className="w-8 h-8 text-indigo-600" />} 
             colorClass="bg-indigo-50"
             isSelected={selectedPlatform === 'hoccungai'}
@@ -469,8 +661,8 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
           />
           <MetricCard 
             title="Ứng dụng Di động (App hoccungai)" 
-            value={GLOBAL_STATS_BY_TIME[timeRange].app} 
-            trend={GLOBAL_TRENDS_BY_TIME[timeRange].app}
+            value={getGlobalStat('app')} 
+            trend={getGlobalTrend('app')}
             icon={<Smartphone className="w-8 h-8 text-sky-600" />} 
             colorClass="bg-sky-50"
             isSelected={selectedPlatform === 'app'}
@@ -556,11 +748,11 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
               <>
                 <h2 className="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2">
                   <Activity className="w-5 h-5 text-blue-600" />
-                  Số lượng truy cập theo Module (Sổ đăng bộ)
+                  {getSpecificChartTitle('Số lượng truy cập theo Module (Sổ đăng bộ)')}
                 </h2>
                 <div className="h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={MODULE_STATS_SODANGBO} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                    <BarChart data={getModuleStatsSoDangBo()} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                       <XAxis dataKey="name" tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
                       <YAxis tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} tickFormatter={(val) => `${val / 1000}k`} />
@@ -571,7 +763,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                       />
                       <Bar dataKey="value" name="Lượt truy cập" fill="#2563eb" radius={[4, 4, 0, 0]} barSize={40}>
                         <LabelList dataKey="value" position="top" fill="#64748b" fontSize={12} fontWeight={500} formatter={(value: number) => value.toLocaleString('vi-VN')} />
-                        {MODULE_STATS_SODANGBO.map((entry, index) => (
+                        {getModuleStatsSoDangBo().map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                         ))}
                       </Bar>
@@ -585,11 +777,11 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
               <>
                 <h2 className="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2">
                   <Activity className="w-5 h-5 text-indigo-600" />
-                  Top Module truy cập nhiều nhất (hoccungai.vn)
+                  {getSpecificChartTitle('Top Module truy cập nhiều nhất (hoccungai.vn)')}
                 </h2>
                 <div className="h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={MODULE_STATS_HOCCUNGAI} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                    <BarChart data={getModuleStatsHocCungAi()} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                       <XAxis dataKey="name" tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
                       <YAxis tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} tickFormatter={(val) => `${val / 1000}k`} />
@@ -600,7 +792,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                       />
                       <Bar dataKey="value" name="Lượt truy cập" fill="#4f46e5" radius={[4, 4, 0, 0]} barSize={40}>
                         <LabelList dataKey="value" position="top" fill="#64748b" fontSize={12} fontWeight={500} formatter={(value: number) => value.toLocaleString('vi-VN')} />
-                        {MODULE_STATS_HOCCUNGAI.map((entry, index) => (
+                        {getModuleStatsHocCungAi().map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                         ))}
                       </Bar>
@@ -614,7 +806,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
               <>
                 <h2 className="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2">
                   <Users className="w-5 h-5 text-sky-600" />
-                  Thống kê đăng nhập theo tài khoản (App Mobile)
+                  {getSpecificChartTitle('Thống kê đăng nhập theo tài khoản (App Mobile)')}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-[300px]">
                   {/* Pie Chart */}
@@ -622,7 +814,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
-                          data={USER_TYPE_STATS_APP}
+                          data={getUserTypeStatsApp()}
                           cx="50%"
                           cy="50%"
                           innerRadius={60}
@@ -632,7 +824,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                           label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                           labelLine={false}
                         >
-                          {USER_TYPE_STATS_APP.map((entry, index) => (
+                          {getUserTypeStatsApp().map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                           ))}
                         </Pie>
@@ -648,7 +840,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                   {/* Bar Chart */}
                   <div className="h-full">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={USER_TYPE_STATS_APP} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                      <BarChart data={getUserTypeStatsApp()} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                         <XAxis dataKey="name" tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
                         <YAxis tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} tickFormatter={(val) => `${val / 1000}k`} />
@@ -659,7 +851,7 @@ const OverviewDashboard = ({ schoolCode, setSchoolCode, onSearch }: any) => {
                         />
                         <Bar dataKey="count" name="Số lượng truy cập" fill="#0ea5e9" radius={[4, 4, 0, 0]} barSize={40}>
                           <LabelList dataKey="count" position="top" fill="#64748b" fontSize={12} fontWeight={500} formatter={(value: number) => value.toLocaleString('vi-VN')} />
-                          {USER_TYPE_STATS_APP.map((entry, index) => (
+                          {getUserTypeStatsApp().map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                           ))}
                         </Bar>
@@ -1123,7 +1315,7 @@ const DetailDashboard = ({ code, onBack }: { code: string, onBack: () => void })
                     axisLine={false} 
                     tickLine={false} 
                   />
-                  <YAxis dataKey="name" type="category" tick={{fill: '#475569', fontSize: 11, fontWeight: 500}} axisLine={false} tickLine={false} width={90} />
+                  <YAxis dataKey="name" type="category" tick={{fill: '#475569', fontSize: 11, fontWeight: 500}} axisLine={false} tickLine={false} width={130} />
                   <Tooltip 
                     cursor={{fill: '#f8fafc'}}
                     contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
